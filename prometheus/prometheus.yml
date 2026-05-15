@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'next-pizza-nest'
+    metrics_path: '/api/metrics'
+    static_configs:
+      - targets:
+          # NestJS на хосте — доступен из контейнера по host.docker.internal
+          - 'host.docker.internal:4000'
+        labels:
+          service: 'next-pizza-nest'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
